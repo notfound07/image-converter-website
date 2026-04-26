@@ -1,15 +1,19 @@
 # Image Guideline Converter Website
 
-Updated version with custom download name.
+A simple browser-based website to convert product/model images into marketplace-ready image format.
 
-Default download name is `photo shoot`.
+This tool converts any uploaded image into:
 
-It will download as:
+- JPEG format
+- `.jpeg` file extension
+- 1080 × 1440 px dimensions
+- 3:4 aspect ratio
+- 72 DPI metadata
+- 500 KB to 1 MB target file size
+- Single image download
+- Batch ZIP download
 
-- `photo_shoot.zip`
-- `photo_shoot.jpeg` for one image
-- `photo_shoot_01.jpeg`, `photo_shoot_02.jpeg`, etc. for multiple images
+Default download name:
 
-## How to run
-
-Open `index.html` in your browser.
+```text
+photo shoot
