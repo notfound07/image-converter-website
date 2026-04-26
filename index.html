@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Convert any image to 1080x1440 JPEG, 3:4 ratio, 72 DPI, 500 KB to 1 MB." />
+  <title>Image Guideline Converter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div class="badge">Marketplace Image Tool</div>
+      <h1>Image Guideline Converter</h1>
+      <p>
+        Convert any image into JPEG format with 3:4 ratio, 1080×1440 dimensions,
+        72 DPI metadata, and 500 KB to 1 MB target size.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div id="dropZone" class="drop-zone">
+        <input id="fileInput" type="file" accept="image/*" multiple hidden />
+        <div class="upload-icon">⬆</div>
+        <h2>Drop images here</h2>
+        <p>or click to upload PNG, JPG, WebP, BMP images</p>
+        <button id="chooseBtn" class="primary-btn" type="button">Choose Images</button>
+      </div>
+
+      <div class="settings">
+        <div class="setting-card locked">
+          <span>Output Size</span>
+          <strong>1080 × 1440 px</strong>
+        </div>
+        <div class="setting-card locked">
+          <span>Aspect Ratio</span>
+          <strong>3:4</strong>
+        </div>
+        <div class="setting-card locked">
+          <span>Format</span>
+          <strong>JPEG only</strong>
+        </div>
+        <div class="setting-card locked">
+          <span>Resolution</span>
+          <strong>72 DPI</strong>
+        </div>
+
+        <label class="field">
+          <span>Download Name</span>
+          <input id="downloadName" type="text" value="photo shoot" placeholder="photo shoot" />
+        </label>
+
+        <label class="field">
+          <span>Fitting Mode</span>
+          <select id="modeSelect">
+            <option value="pad" selected>Pad - keep full image visible</option>
+            <option value="crop">Crop - fill full frame</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Background Color</span>
+          <input id="bgColor" type="color" value="#ffffff" />
+        </label>
+
+        <label class="field">
+          <span>Minimum Size</span>
+          <input id="minKb" type="number" min="100" value="500" />
+        </label>
+
+        <label class="field">
+          <span>Maximum Size</span>
+          <input id="maxKb" type="number" min="300" value="1000" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="convertBtn" class="primary-btn" type="button" disabled>Convert Images</button>
+        <button id="downloadZipBtn" class="secondary-btn" type="button" disabled>Download All ZIP</button>
+        <button id="clearBtn" class="ghost-btn" type="button" disabled>Clear</button>
+      </div>
+    </section>
+
+    <section class="status-card">
+      <div>
+        <strong id="statusTitle">Ready</strong>
+        <p id="statusText">Upload images to start converting.</p>
+      </div>
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+    </section>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <footer>
+    <p>Made for 1080×1440 marketplace/product image requirements.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
