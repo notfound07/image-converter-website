@@ -1,19 +1,45 @@
-# Image Guideline Converter Website
+# BDS Service Converter | Myntra Listing Image Tool
 
-A simple browser-based website to convert product/model images into marketplace-ready image format.
+A browser-based image converter for Myntra listing image guidelines.
 
-This tool converts any uploaded image into:
+## Output
 
 - JPEG format
-- `.jpeg` file extension
-- 1080 × 1440 px dimensions
-- 3:4 aspect ratio
+- `.jpeg` extension
+- 1080 × 1440 px
+- 3:4 portrait ratio
 - 72 DPI metadata
-- 500 KB to 1 MB target file size
+- 500 KB to 1 MB target size
 - Single image download
 - Batch ZIP download
 
-Default download name:
+## How to run locally
+
+Open:
 
 ```text
-photo shoot
+index.html
+```
+
+## Deploy on Render
+
+Deploy as a Static Site.
+
+Use these settings:
+
+```text
+Name: bds-myntra-image-converter
+Branch: main
+Root Directory: leave blank
+Build Command: leave blank
+Publish Directory: .
+```
+
+## Files
+
+```text
+index.html
+style.css
+script.js
+README.md
+```

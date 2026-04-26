@@ -330,3 +330,75 @@ footer {
     width: 100%;
   }
 }
+
+
+.guidelines-section {
+  width: min(1180px, calc(100% - 32px));
+  margin: 22px auto 0;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(16px);
+}
+
+.guidelines-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.guidelines-header h2 {
+  margin: 16px 0 8px;
+  font-size: clamp(28px, 4vw, 46px);
+  letter-spacing: -0.04em;
+}
+
+.guidelines-header p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.guidelines-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.guide-card {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--line);
+}
+
+.guide-card span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.guide-card strong {
+  font-size: 18px;
+}
+
+@media (max-width: 900px) {
+  .guidelines-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .guidelines-section {
+    width: min(100% - 20px, 1180px);
+    padding: 16px;
+  }
+
+  .guidelines-grid {
+    grid-template-columns: 1fr;
+  }
+}
