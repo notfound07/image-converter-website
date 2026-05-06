@@ -1,32 +1,47 @@
-# Bulk Exact Image Resizer
+# Bulk Image to WebP Converter
 
-This version fixes the issue where some images stayed at original size.
+A static website to convert multiple images into WebP format directly in the browser.
 
-## Best setting for exact 1200x400
+## Features
 
-Use:
+- Bulk image upload
+- Drag and drop support
+- Convert JPG, PNG, JPEG, BMP, GIF, WebP and other browser-supported image formats
+- Quality control from 10% to 100%
+- Optional max width and max height resize
+- Download individual WebP files
+- Download all converted images as one ZIP file
+- No server upload; images are processed inside the user's browser
 
-- Resize Mode: Fit inside exact canvas - Recommended
-- Width: 1200
-- Height: 400
-- Canvas Background: White
-- Output Format: Keep Original Format / WebP / JPEG / PNG
+## How to Run Locally
 
-Every output file will become exactly 1200x400.
+Open `index.html` directly in your browser.
 
-## File name behavior
+For best results, run it with a local server:
 
-No "-resized" is added.
+```bash
+npx serve
+```
 
-Example:
+or with VS Code Live Server.
 
-- ajio.webp -> ajio.webp
-- amazon.png -> amazon.png
-- logo.jpg converted to WebP -> logo.webp
+## How to Deploy on Hostinger
 
-## Modes
+1. Open Hostinger hPanel.
+2. Go to File Manager.
+3. Open `public_html`.
+4. Upload these files:
+   - `index.html`
+   - `style.css`
+   - `script.js`
+5. Open your domain.
 
-- Fit inside exact canvas: final file is exact size, full image visible
-- Fill exact size - Crop edges: final file is exact size, fills canvas, may crop
-- Force exact size: final file is exact size, may stretch
-- Fit within max: final size can be smaller depending on ratio
+## Important Note
+
+The ZIP download uses JSZip from CDN:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+```
+
+Internet is required for the ZIP library to load. Individual WebP downloads still work after conversion.

@@ -3,102 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Resize images in bulk to exact dimensions directly in your browser." />
-  <title>Bulk Exact Image Resizer</title>
+  <meta name="description" content="Convert images to WebP in bulk directly in your browser. No server upload required." />
+  <title>Bulk Image to WebP Converter</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="app">
     <section class="hero">
-      <div class="badge">Exact Size • Bulk Resize • No Upload</div>
-      <h1>Bulk Image Resizer</h1>
+      <div class="badge">Fast • Private • Bulk WebP</div>
+      <h1>Bulk Image to WebP Converter</h1>
       <p>
-        Resize many images at once. Use “Fit inside exact canvas” to make every output
-        exactly 1200×400 without changing the original file name.
+        Upload JPG, PNG, JPEG, GIF, BMP or WebP images and convert them to optimized
+        WebP files directly in your browser.
       </p>
     </section>
 
-    <section class="tool-card">
+    <section class="converter-card">
       <div id="dropZone" class="drop-zone">
-        <input id="imageInput" type="file" accept="image/*" multiple hidden />
-        <div class="upload-icon">📐</div>
+        <input
+          type="file"
+          id="imageInput"
+          accept="image/*"
+          multiple
+          hidden
+        />
+
+        <div class="upload-icon">🖼️</div>
         <h2>Drop images here</h2>
         <p>or click to choose multiple images</p>
         <button type="button" id="chooseBtn" class="btn primary">Choose Images</button>
       </div>
 
-      <div class="settings-panel">
+      <div class="settings">
         <div class="setting-group">
-          <label for="resizeMode">Resize Mode</label>
-          <select id="resizeMode">
-            <option value="canvas" selected>Fit inside exact canvas - Recommended</option>
-            <option value="crop">Fill exact size - Crop edges</option>
-            <option value="stretch">Force exact size - Stretch image</option>
-            <option value="max">Fit within max width/height</option>
-            <option value="width">Set width only</option>
-            <option value="height">Set height only</option>
-            <option value="percent">Resize by percentage</option>
-          </select>
+          <label for="qualityRange">
+            WebP Quality: <span id="qualityValue">80</span>%
+          </label>
+          <input type="range" id="qualityRange" min="10" max="100" value="80" />
         </div>
 
         <div class="setting-grid">
-          <div class="setting-group size-field" id="widthField">
-            <label for="targetWidth">Width <span>px</span></label>
-            <input type="number" id="targetWidth" min="1" value="1200" />
-          </div>
-
-          <div class="setting-group size-field" id="heightField">
-            <label for="targetHeight">Height <span>px</span></label>
-            <input type="number" id="targetHeight" min="1" value="400" />
-          </div>
-
-          <div class="setting-group percentage-field hidden" id="percentageField">
-            <label for="percentage">Percentage <span>%</span></label>
-            <input type="number" id="percentage" min="1" max="500" value="50" />
+          <div class="setting-group">
+            <label for="maxWidth">Max Width <span>(optional)</span></label>
+            <input type="number" id="maxWidth" placeholder="Original" min="1" />
           </div>
 
           <div class="setting-group">
-            <label for="outputFormat">Output Format</label>
-            <select id="outputFormat">
-              <option value="original" selected>Keep Original Format</option>
-              <option value="image/jpeg">JPEG</option>
-              <option value="image/png">PNG</option>
-              <option value="image/webp">WebP</option>
-            </select>
+            <label for="maxHeight">Max Height <span>(optional)</span></label>
+            <input type="number" id="maxHeight" placeholder="Original" min="1" />
           </div>
         </div>
 
-        <div class="setting-grid second-grid">
-          <div class="setting-group" id="backgroundField">
-            <label for="backgroundMode">Canvas Background</label>
-            <select id="backgroundMode">
-              <option value="white" selected>White</option>
-              <option value="transparent">Transparent PNG/WebP</option>
-              <option value="black">Black</option>
-            </select>
-          </div>
-
-          <div class="setting-group quality-group" id="qualityGroup">
-            <label for="qualityRange">Quality: <span id="qualityValue">90</span>%</label>
-            <input type="range" id="qualityRange" min="10" max="100" value="90" />
-          </div>
-        </div>
-
-        <label class="checkbox-row" id="dontUpscaleRow">
-          <input type="checkbox" id="dontUpscale" />
-          Do not upscale image content inside canvas
+        <label class="checkbox-row">
+          <input type="checkbox" id="keepRatio" checked />
+          Keep original aspect ratio
         </label>
-
-        <div class="note-box">
-          For exact 1200×400 output, keep mode as <b>Fit inside exact canvas</b>.
-          This keeps the full image visible and creates a final 1200×400 file.
-        </div>
       </div>
 
       <div class="actions">
-        <button type="button" id="resizeBtn" class="btn primary" disabled>Resize Images</button>
-        <button type="button" id="downloadZipBtn" class="btn success" disabled>Download ZIP</button>
-        <button type="button" id="clearBtn" class="btn danger" disabled>Clear</button>
+        <button type="button" id="convertBtn" class="btn primary" disabled>
+          Convert to WebP
+        </button>
+        <button type="button" id="downloadZipBtn" class="btn success" disabled>
+          Download ZIP
+        </button>
+        <button type="button" id="clearBtn" class="btn danger" disabled>
+          Clear
+        </button>
       </div>
 
       <div class="progress-wrap">
@@ -114,11 +85,8 @@
 
     <section class="preview-section">
       <div class="section-heading">
-        <div>
-          <h2>Images</h2>
-          <p id="summaryText">Your selected images will appear here.</p>
-        </div>
-        <div class="small-note">Output name stays same</div>
+        <h2>Selected Images</h2>
+        <p id="summaryText">Your selected images will appear here.</p>
       </div>
 
       <div id="fileList" class="file-list empty">
@@ -128,7 +96,7 @@
   </main>
 
   <footer>
-    <p>All images are resized in your browser. No server upload needed.</p>
+    <p>Images are processed inside your browser. They are not uploaded to any server.</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
