@@ -3,136 +3,135 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Convert any image to 1080x1440 JPEG, 3:4 ratio, 72 DPI, 500 KB to 1 MB." />
-  <title>BDS Service Converter | Myntra Listing Image Tool</title>
+  <meta name="description" content="Resize images in bulk to exact dimensions directly in your browser." />
+  <title>Bulk Exact Image Resizer</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="app">
     <section class="hero">
-      <div class="badge">BDS Service Tool</div>
-      <h1>BDS Service Converter</h1>
+      <div class="badge">Exact Size • Bulk Resize • No Upload</div>
+      <h1>Bulk Image Resizer</h1>
       <p>
-        Convert images for Myntra listing guidelines: JPEG format, 3:4 ratio,
-        1080×1440 dimensions, 72 DPI, and 500 KB to 1 MB target size.
+        Resize many images at once. Use “Fit inside exact canvas” to make every output
+        exactly 1200×400 without changing the original file name.
       </p>
     </section>
 
-    <section class="panel">
+    <section class="tool-card">
       <div id="dropZone" class="drop-zone">
-        <input id="fileInput" type="file" accept="image/*" multiple hidden />
-        <div class="upload-icon">⬆</div>
+        <input id="imageInput" type="file" accept="image/*" multiple hidden />
+        <div class="upload-icon">📐</div>
         <h2>Drop images here</h2>
-        <p>or click to upload PNG, JPG, WebP, BMP images</p>
-        <button id="chooseBtn" class="primary-btn" type="button">Choose Images</button>
+        <p>or click to choose multiple images</p>
+        <button type="button" id="chooseBtn" class="btn primary">Choose Images</button>
       </div>
 
-      <div class="settings">
-        <div class="setting-card locked">
-          <span>Output Size</span>
-          <strong>1080 × 1440 px</strong>
-        </div>
-        <div class="setting-card locked">
-          <span>Aspect Ratio</span>
-          <strong>3:4</strong>
-        </div>
-        <div class="setting-card locked">
-          <span>Format</span>
-          <strong>JPEG only</strong>
-        </div>
-        <div class="setting-card locked">
-          <span>Resolution</span>
-          <strong>72 DPI</strong>
-        </div>
-
-        <label class="field">
-          <span>Download Name</span>
-          <input id="downloadName" type="text" value="photo shoot" placeholder="photo shoot" />
-        </label>
-
-        <label class="field">
-          <span>Fitting Mode</span>
-          <select id="modeSelect">
-            <option value="pad" selected>Pad - keep full image visible</option>
-            <option value="crop">Crop - fill full frame</option>
+      <div class="settings-panel">
+        <div class="setting-group">
+          <label for="resizeMode">Resize Mode</label>
+          <select id="resizeMode">
+            <option value="canvas" selected>Fit inside exact canvas - Recommended</option>
+            <option value="crop">Fill exact size - Crop edges</option>
+            <option value="stretch">Force exact size - Stretch image</option>
+            <option value="max">Fit within max width/height</option>
+            <option value="width">Set width only</option>
+            <option value="height">Set height only</option>
+            <option value="percent">Resize by percentage</option>
           </select>
+        </div>
+
+        <div class="setting-grid">
+          <div class="setting-group size-field" id="widthField">
+            <label for="targetWidth">Width <span>px</span></label>
+            <input type="number" id="targetWidth" min="1" value="1200" />
+          </div>
+
+          <div class="setting-group size-field" id="heightField">
+            <label for="targetHeight">Height <span>px</span></label>
+            <input type="number" id="targetHeight" min="1" value="400" />
+          </div>
+
+          <div class="setting-group percentage-field hidden" id="percentageField">
+            <label for="percentage">Percentage <span>%</span></label>
+            <input type="number" id="percentage" min="1" max="500" value="50" />
+          </div>
+
+          <div class="setting-group">
+            <label for="outputFormat">Output Format</label>
+            <select id="outputFormat">
+              <option value="original" selected>Keep Original Format</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="setting-grid second-grid">
+          <div class="setting-group" id="backgroundField">
+            <label for="backgroundMode">Canvas Background</label>
+            <select id="backgroundMode">
+              <option value="white" selected>White</option>
+              <option value="transparent">Transparent PNG/WebP</option>
+              <option value="black">Black</option>
+            </select>
+          </div>
+
+          <div class="setting-group quality-group" id="qualityGroup">
+            <label for="qualityRange">Quality: <span id="qualityValue">90</span>%</label>
+            <input type="range" id="qualityRange" min="10" max="100" value="90" />
+          </div>
+        </div>
+
+        <label class="checkbox-row" id="dontUpscaleRow">
+          <input type="checkbox" id="dontUpscale" />
+          Do not upscale image content inside canvas
         </label>
 
-        <label class="field">
-          <span>Background Color</span>
-          <input id="bgColor" type="color" value="#ffffff" />
-        </label>
-
-        <label class="field">
-          <span>Minimum Size</span>
-          <input id="minKb" type="number" min="100" value="500" />
-        </label>
-
-        <label class="field">
-          <span>Maximum Size</span>
-          <input id="maxKb" type="number" min="300" value="1000" />
-        </label>
+        <div class="note-box">
+          For exact 1200×400 output, keep mode as <b>Fit inside exact canvas</b>.
+          This keeps the full image visible and creates a final 1200×400 file.
+        </div>
       </div>
 
       <div class="actions">
-        <button id="convertBtn" class="primary-btn" type="button" disabled>Convert Images</button>
-        <button id="downloadZipBtn" class="secondary-btn" type="button" disabled>Download All ZIP</button>
-        <button id="clearBtn" class="ghost-btn" type="button" disabled>Clear</button>
+        <button type="button" id="resizeBtn" class="btn primary" disabled>Resize Images</button>
+        <button type="button" id="downloadZipBtn" class="btn success" disabled>Download ZIP</button>
+        <button type="button" id="clearBtn" class="btn danger" disabled>Clear</button>
       </div>
-    </section>
 
-    <section class="status-card">
-      <div>
-        <strong id="statusTitle">Ready</strong>
-        <p id="statusText">Upload images to start converting.</p>
-      </div>
       <div class="progress-wrap">
-        <div id="progressBar" class="progress-bar"></div>
+        <div class="progress-info">
+          <span id="statusText">No images selected</span>
+          <span id="progressCount">0 / 0</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill"></div>
+        </div>
       </div>
     </section>
 
-    <section id="results" class="results"></section>
+    <section class="preview-section">
+      <div class="section-heading">
+        <div>
+          <h2>Images</h2>
+          <p id="summaryText">Your selected images will appear here.</p>
+        </div>
+        <div class="small-note">Output name stays same</div>
+      </div>
+
+      <div id="fileList" class="file-list empty">
+        <p>No files added yet.</p>
+      </div>
+    </section>
   </main>
 
-  <section class="guidelines-section">
-    <div class="guidelines-header">
-      <span class="badge">Myntra Listing Guidelines</span>
-      <h2>Ready for Myntra product image upload</h2>
-      <p>Use these settings before uploading product, model, kurti, dress, footwear, or accessory images to marketplace listings.</p>
-    </div>
-
-    <div class="guidelines-grid">
-      <div class="guide-card">
-        <span>Image Size</span>
-        <strong>500 KB to 1 MB</strong>
-      </div>
-      <div class="guide-card">
-        <span>Dimensions</span>
-        <strong>1080 × 1440 px or more</strong>
-      </div>
-      <div class="guide-card">
-        <span>Resolution</span>
-        <strong>72 DPI or more</strong>
-      </div>
-      <div class="guide-card">
-        <span>Aspect Ratio</span>
-        <strong>3:4 portrait</strong>
-      </div>
-      <div class="guide-card">
-        <span>Format</span>
-        <strong>JPEG only</strong>
-      </div>
-      <div class="guide-card">
-        <span>Download Extension</span>
-        <strong>.jpeg</strong>
-      </div>
-    </div>
-  </section>
-
   <footer>
-    <p>Powered by BDS Service | Myntra Listing Image Converter.</p>
+    <p>All images are resized in your browser. No server upload needed.</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
